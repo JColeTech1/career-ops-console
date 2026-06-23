@@ -10,7 +10,11 @@ override (see [docs/SETUP-YOUR-DATA.md](docs/SETUP-YOUR-DATA.md)).
 Powered by the **Claude (Anthropic) API**. Claude Code runs the tools locally; Claude in
 Cowork orchestrates the live workflow (job boards, Gmail, Calendar, Notion, Exa).
 
-> **Private data lives in the sibling repo `../career-private/` — never in here.**
+**Live demo:** https://jcoletech1.github.io/career-ops-console/
+
+> **Privacy by design:** this public repo ships **demo data only** — no real names, emails,
+> or applications. The real career data lives in a separate **private** repo and is supplied
+> at runtime via a gitignored `console/data.local.js`. Nothing personal is ever committed here.
 
 ---
 
@@ -59,12 +63,11 @@ career-ops-console/           ← this repo (PUBLIC, Claude Code runs here)
     │   ├── HOW-IT-WORKS.md
     │   ├── SETUP-YOUR-DATA.md
     │   └── resume_linkedin_2026_guide.html
-    ├── skills/               ← Claude Code slash commands        (TO BUILD)
-    │   ├── tailor-resume/  grade-bullets/  ats-score/
-    │   └── cover-letter/  evaluate-job/  generate-pdf/
-    ├── src/                  ← scorer / tailorer / grader / pdf_gen  (TO BUILD)
-    ├── templates/            ← single-column ATS-safe resume.html     (TO BUILD)
-    └── tests/                                                         (TO BUILD)
+    ├── src/career_ops/       ← the pipeline: profile, scorer, grader, tailorer,
+    │                            evaluator, cover_letter, pdf_gen, grading, cli
+    ├── templates/resume.html ← single-column ATS-safe resume template
+    ├── tests/                ← deterministic unit tests (synthetic, no PII)
+    ├── pyproject.toml  requirements.txt  .env.example
 
 career-private/               ← sibling repo (PRIVATE, never publish)
     ├── data/master_profile.md  skills.yaml  preferences.md
@@ -72,8 +75,8 @@ career-private/               ← sibling repo (PRIVATE, never publish)
     ├── stories/   jobs/[company]-[role]-[date]/
 ```
 
-> `src/`, `skills/`, `templates/`, `tests/` are the next build steps — driven by the
-> slash commands (see the table below) but not implemented yet.
+> The slash commands live at the **workspace parent** in `.claude/commands/` (shared across
+> both repos); each one runs `python -m career_ops.cli <cmd> career-private/jobs/<folder>`.
 
 ---
 
@@ -126,13 +129,33 @@ Target: **80+** before any submission. Every score shows its breakdown — no bl
 
 ---
 
-## Setup (Claude Code)
+## Setup
 
 ```bash
-cd career-ops-console
-pip install -r requirements.txt   # once src/ exists
-playwright install chromium
-claude  # starts a Claude Code session
+# from the workspace parent (the folder containing both repos)
+python -m venv .venv && . .venv/Scripts/activate   # Windows; use bin/activate on macOS/Linux
+pip install -e career-ops-console                   # installs the career_ops package
+playwright install chromium                         # only needed for generate-pdf
+claude                                              # start Claude Code from the parent
 ```
 
-Then run any slash command against a job folder in `../career-private/jobs/`.
+Then run the slash commands (or the CLI directly) against a job folder:
+
+```bash
+python -m career_ops.cli init-job     career-private/jobs/acme-ai-engineer-2026-06-23
+python -m career_ops.cli tailor-resume career-private/jobs/acme-ai-engineer-2026-06-23
+python -m career_ops.cli ats-score     career-private/jobs/acme-ai-engineer-2026-06-23
+# semantic 25% prints as "pending" → paste grading/semantic_request.md into Cowork,
+# save the reply as grading/semantic_result.md, then re-run ats-score.
+python -m career_ops.cli generate-pdf  career-private/jobs/acme-ai-engineer-2026-06-23
+python -m career_ops.cli export-console            # build the Console's real-data view
+```
+
+**No `ANTHROPIC_API_KEY` is required:** deterministic Python does the scoring, Claude Code
+refines wording in-session, and Cowork grades the semantic component.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).

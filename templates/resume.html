@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  /* ATS-safe: single column, system serif/sans, no tables, no columns, no graphics. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Calibri, Arial, "Helvetica Neue", Helvetica, sans-serif;
+    color: #1a1a1a;
+    font-size: 10.5pt;
+    line-height: 1.4;
+  }
+  .page { padding: 0.5in 0.6in; }
+  h1 { font-size: 18pt; margin: 0 0 2pt; letter-spacing: -0.01em; }
+  .contact { font-size: 9.5pt; color: #444; margin-bottom: 8pt; }
+  h2 {
+    font-size: 11pt; text-transform: uppercase; letter-spacing: 0.04em;
+    border-bottom: 1px solid #bbb; padding-bottom: 2pt; margin: 12pt 0 6pt;
+  }
+  .role { display: flex; justify-content: space-between; font-weight: 700; }
+  .role .dates { font-weight: 400; color: #555; }
+  ul { margin: 3pt 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 2pt; }
+  .skills { margin-top: 2pt; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>{{NAME}}</h1>
+    <div class="contact">{{CONTACT}}</div>
+
+    <h2>Summary</h2>
+    <div>{{SUMMARY}}</div>
+
+    <h2>Experience</h2>
+    {{EXPERIENCE}}
+
+    <h2>Skills</h2>
+    <div class="skills">{{SKILLS}}</div>
+  </div>
+</body>
+</html>

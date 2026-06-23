@@ -6,7 +6,13 @@
 
 # --- Real-data overrides (the private "10%") ---
 console/data.local.js
+console/data.generated.js
 *.local.js
+*.generated.js
+
+# --- Local run history (lives in career-private; ignore here defensively) ---
+career.db
+*.db
 
 # --- Never vacuum in the private sibling ---
 career-private/
@@ -15,6 +21,7 @@ career-private/
 # --- Secrets / credentials ---
 .env
 .env.*
+!.env.example
 secrets.yaml
 credentials.json
 token.json
