@@ -72,8 +72,8 @@ career-private/               ← sibling repo (PRIVATE, never publish)
     ├── stories/   jobs/[company]-[role]-[date]/
 ```
 
-> `src/`, `skills/`, `templates/`, `tests/` are the next build steps — referenced by the
-> slash-command specs in `CLAUDE.md` but not implemented yet.
+> `src/`, `skills/`, `templates/`, `tests/` are the next build steps — driven by the
+> slash commands (see the table below) but not implemented yet.
 
 ---
 
