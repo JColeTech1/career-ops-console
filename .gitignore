@@ -1,0 +1,44 @@
+# ============================================================
+# career-ops-console — PUBLIC repo. Must never contain PII.
+# Physical repo separation is the real guarantee; these rules
+# are defense-in-depth.
+# ============================================================
+
+# --- Real-data overrides (the private "10%") ---
+console/data.local.js
+*.local.js
+
+# --- Never vacuum in the private sibling ---
+career-private/
+../career-private/
+
+# --- Secrets / credentials ---
+.env
+.env.*
+secrets.yaml
+credentials.json
+token.json
+
+# --- Research binaries / archive (kept outside both repos) ---
+*.pdf
+_archive/
+
+# --- Python (when src/ lands) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# --- Node ---
+node_modules/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

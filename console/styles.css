@@ -1,0 +1,153 @@
+/* ============================================================
+   Career-Ops Console — design tokens + base styles
+   Tokens imported from the Contoso Contract Intelligence design system.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* Surfaces — deepest (app bg) to highest (raised controls) */
+  --surface:        #0F1117;
+  --surface-2:      #181C25;
+  --surface-3:      #1E2332;
+  --surface-4:      #252B3B;
+
+  /* Hairline borders over dark surfaces */
+  --border:         rgba(255, 255, 255, 0.08);
+  --border-strong:  rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --text-primary:   #F0F2F8;
+  --text-secondary: #8B91A8;
+  --text-muted:     #555C74;
+
+  /* Accent — Azure / Foundry blue */
+  --accent:         #0078D4;
+  --accent-hover:   #4AA3E0;
+  --accent-glow:    rgba(0, 120, 212, 0.18);
+
+  /* Semantic — urgent (red) */
+  --urgent:         #E85050;
+  --urgent-bg:      rgba(232, 80, 80, 0.10);
+  --urgent-border:  rgba(232, 80, 80, 0.35);
+
+  /* Semantic — warning (amber) */
+  --warn:           #F0A500;
+  --warn-bg:        rgba(240, 165, 0, 0.10);
+
+  /* Semantic — ok / success (green) */
+  --ok:             #2DBD7E;
+  --ok-bg:          rgba(45, 189, 126, 0.10);
+  --ok-border:      rgba(45, 189, 126, 0.25);
+
+  /* Families */
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Radii */
+  --radius:      8px;
+  --radius-lg:   12px;
+  --radius-sm:   6px;
+  --radius-pill: 20px;
+
+  /* Glow shadows (focus / live / active) */
+  --glow-accent: 0 0 18px var(--accent-glow);
+  --ring-accent: 0 0 0 1px var(--accent-glow), 0 0 18px var(--accent-glow);
+
+  /* Motion */
+  --dur-fast: .15s;
+}
+
+/* ── Light mode — data-theme="light" on <html> ── */
+:root[data-theme="light"] {
+  --surface:        #EDF0F5;
+  --surface-2:      #FFFFFF;
+  --surface-3:      #F4F6FA;
+  --surface-4:      #E3E8F0;
+
+  --border:         rgba(20, 26, 42, 0.10);
+  --border-strong:  rgba(20, 26, 42, 0.18);
+
+  --text-primary:   #161A23;
+  --text-secondary: #515A6E;
+  --text-muted:     #8A93A6;
+
+  --accent:         #0F6CBD;
+  --accent-hover:   #0A5AA0;
+  --accent-glow:    rgba(15, 108, 189, 0.16);
+
+  --urgent:         #C5372E;
+  --urgent-bg:      rgba(197, 55, 46, 0.10);
+  --urgent-border:  rgba(197, 55, 46, 0.30);
+
+  --warn:           #B05A00;
+  --warn-bg:        rgba(176, 90, 0, 0.12);
+
+  --ok:             #0E7C42;
+  --ok-bg:          rgba(14, 124, 66, 0.12);
+  --ok-border:      rgba(14, 124, 66, 0.28);
+}
+
+/* ── Color-blind-safe semantics — data-cb="on" on <html> ── */
+:root[data-cb="on"] {
+  --urgent:        #DC267F;
+  --warn:          #FE6100;
+  --ok:            #1AA08D;
+
+  --urgent-bg:     color-mix(in srgb, var(--urgent) 14%, transparent);
+  --urgent-border: color-mix(in srgb, var(--urgent) 38%, transparent);
+  --warn-bg:       color-mix(in srgb, var(--warn) 14%, transparent);
+  --ok-bg:         color-mix(in srgb, var(--ok) 14%, transparent);
+  --ok-border:     color-mix(in srgb, var(--ok) 32%, transparent);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--surface);
+  font-family: var(--font);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--surface-4); border-radius: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.co-fade { animation: slideIn .2s ease; }
+button { font-family: var(--font); }
+details > summary::-webkit-details-marker { display: none; }
+a { color: inherit; }
+
+/* ── Hover affordances (replaces the design's style-hover attribute) ── */
+.co-jobcard { transition: border-color .15s, background .15s; }
+.co-jobcard:hover { border-color: var(--border-strong); background: var(--surface-4); }
+.co-back:hover { color: var(--text-primary) !important; }
+.co-trow:hover { background: rgba(255, 255, 255, 0.03); }
+:root[data-theme="light"] .co-trow:hover { background: rgba(20, 26, 42, 0.03); }
+.co-navbtn { transition: all .15s; }
+.co-navbtn:hover { color: var(--text-primary); }
+
+/* ── Design-system Button component ── */
+.ds-btn {
+  font-family: var(--font);
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1;
+  font-size: 13.5px;
+  padding: 9px 16px;
+}
+.ds-btn--primary { background: var(--accent); color: #fff; }
+.ds-btn--primary:hover { background: var(--accent-hover); }
+.ds-btn--ghost { background: transparent; color: var(--text-secondary); border-color: var(--border); }
+.ds-btn--ghost:hover { background: var(--surface-4); border-color: var(--border-strong); }
